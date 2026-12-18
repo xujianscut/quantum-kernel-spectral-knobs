@@ -23,7 +23,7 @@ def align(Kc, y, ncls):
 
 rows = []
 for ds in ['digits', 'fashion', 'blood']:
-    for s in range(5):
+    for s in range(gen.NSEED):
         dd = gen.prep(ds, s); ncls = int(dd['C'])
         nt = len(dd['yte']); Ht = np.eye(nt) - np.ones((nt, nt)) / nt
         for a in gen.ANS_MAIN:
@@ -36,7 +36,7 @@ for ds in ['digits', 'fashion', 'blood']:
                 rows.append(dict(ds=ds, seed=s, ans=a, gamma=g, aniso=1 - ip ** 2 / (n0 * ng), c=ip / n0,
                                  A_noisy=align(Kg, dd['ytr'], ncls), A_clean=align(Kg, dd['ytr_clean'], ncls),
                                  A_test=align(Kt, dd['yte'], ncls)))
-assert len(rows) == 3 * 5 * len(gen.ANS_MAIN) * len(gen.GAMMAS)
+assert len(rows) == 3 * gen.NSEED * len(gen.ANS_MAIN) * len(gen.GAMMAS)
 with open(os.path.join(gen.ROOT, 'aniso_main.csv'), 'w', newline='') as f:
     w = csv.DictWriter(f, fieldnames=list(rows[0])); w.writeheader(); w.writerows(rows)
 print('ok', len(rows))

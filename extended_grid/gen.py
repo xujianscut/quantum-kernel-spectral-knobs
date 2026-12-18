@@ -16,6 +16,7 @@ GAMMAS = [0.0, 0.025, 0.05, 0.075, 0.1, 0.15, 0.2, 0.25, 0.3, 0.4, 0.5, 0.6, 0.7
 ANS_MAIN = ['product', 'chain', 'ring', 'all2all', 'star', 'brick', 'cz_ring', 'rand']
 PHIS = list(np.linspace(0, np.pi / 2, 9))
 G_ENT = [0.0, 0.1, 0.2, 0.3, 0.45]
+NSEED = int(os.environ.get('NSEED', 20))   # independent data splits / circuit draws
 
 
 def _idx(path):
@@ -61,10 +62,10 @@ def prep(ds, seed):
 
 def tasks(grid):
     if grid == 'main':
-        for ds, s, a, g in itertools.product(['digits', 'fashion', 'blood'], range(5), ANS_MAIN, GAMMAS):
+        for ds, s, a, g in itertools.product(['digits', 'fashion', 'blood'], range(NSEED), ANS_MAIN, GAMMAS):
             yield (ds, s, a, None, g)
     elif grid == 'ent':
-        for ds, s, a, k, g in itertools.product(['digits', 'fashion'], range(5), ['zz_ring', 'zz_all2all'],
+        for ds, s, a, k, g in itertools.product(['digits', 'fashion'], range(NSEED), ['zz_ring', 'zz_all2all'],
                                                 range(len(PHIS)), G_ENT):
             yield (ds, s, a, k, g)
 

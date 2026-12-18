@@ -1,6 +1,6 @@
 """Noise versus a tuned regularizer (paper Sec. V E, Table X, Fig. 7a/b).
 Reads grid_main.pkl written by feat2.py and recomputes, per dataset, the four
-paired gains over the 35 (seed x entangled ansatz) sweeps, with percentile
+paired gains over the (seed x entangled ansatz) sweeps (sweep-level; see analyze_seeds.py for seed-level statistics), with percentile
 bootstrap intervals and Wilcoxon tests, plus the median test-optimal C per gamma.
 usage: python analyze_tuned.py grid_main.pkl"""
 import sys, pickle
@@ -11,6 +11,7 @@ d = pickle.load(open(sys.argv[1], 'rb'))
 CS, rows = d['CS'], d['rows']
 i10 = int(np.argmin(np.abs(CS - 10.0)))
 assert abs(CS[i10] - 10) < 1e-9
+SEEDS = sorted(set(r['seed'] for r in rows))
 ENT = ['chain', 'ring', 'all2all', 'star', 'brick', 'cz_ring', 'rand']
 rng = np.random.default_rng(0)
 
@@ -23,7 +24,7 @@ def boot(x, B=10000):
 for kern in ['raw', 'cos']:
     for ds in ['digits', 'fashion', 'blood']:
         G = {'n10': [], 'tC': [], 'nt': [], 'or': []}
-        for s in range(5):
+        for s in SEEDS:
             for a in ENT:
                 rs = sorted([r for r in rows if r['ds'] == ds and r['seed'] == s and r['ans'] == a],
                             key=lambda r: r['gamma'])
@@ -37,7 +38,7 @@ for kern in ['raw', 'cos']:
                 gj, cj = np.unravel_index(np.argmax(cv), cv.shape)
                 G['nt'].append(te[gj, cj] - te[0, c0])
                 G['or'].append(te.max() - te[0].max())
-        assert len(G['nt']) == 35
+        assert len(G['nt']) == 7 * len(SEEDS)
         out = []
         for k in ['n10', 'tC', 'nt', 'or']:
             x = np.array(G[k]); lo, hi = boot(x)

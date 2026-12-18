@@ -11,7 +11,7 @@ import gen
 NC = 150
 CS = np.logspace(-2, 4, 13)
 ALPHAS = np.logspace(-4, 2, 13)
-PAT = re.compile(r'K_(\w+?)_s(\d)_(.+?)_g([\d.]+)\.npz$')
+PAT = re.compile(r'K_(\w+?)_s(\d+)_(.+?)_g([\d.]+)\.npz$')
 
 
 def spec(Ktr):
