@@ -1,0 +1,11 @@
+   dataset   C  ntr | Spearman_ent  R2_ent
+    digits  10  150 |       -0.956   0.882
+    digits   4  150 |       -0.793   0.899
+   fashion  10  150 |       -0.946   0.920
+   fashion   4  150 |       -0.937   0.788
+Using downloaded and verified file: ./data/bloodmnist.npz
+     blood   4  150 |       -0.839   0.619
+Using downloaded and verified file: ./data/bloodmnist.npz
+     blood   8  150 |       -0.897   0.841
+Using downloaded and verified file: ./data/bloodmnist.npz
+     blood   4  300 |       -0.803   0.781

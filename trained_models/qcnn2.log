@@ -1,0 +1,3 @@
+QCNN no-noise:  test=0.420 d_eff=3.40 gap=0.197
+QCNN inj-noise: test=0.440 d_eff=1.57 gap=0.127
+=> dd_eff=-1.82 dtest=+0.020 dgap=-0.070

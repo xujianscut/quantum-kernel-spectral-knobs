@@ -1,0 +1,47 @@
+  ansatz noise  d_eff    SVM  KRR0.01   KRR0.1     KRR1
+ product  0.00  46.71  0.423    0.436    0.450    0.550
+ product  0.05  37.82  0.418    0.427    0.450    0.568
+ product  0.10  29.78  0.423    0.427    0.464    0.573
+ product  0.20  17.57  0.445    0.423    0.491    0.568
+ product  0.30  10.23  0.482    0.464    0.523    0.564
+ product  0.45   4.88  0.514    0.500    0.582    0.555
+   chain  0.00  38.55  0.555    0.541    0.573    0.668
+   chain  0.05  30.03  0.573    0.523    0.595    0.677
+   chain  0.10  20.87  0.632    0.545    0.609    0.700
+   chain  0.20   9.52  0.718    0.573    0.659    0.723
+   chain  0.30   5.10  0.723    0.595    0.700    0.709
+   chain  0.45   2.75  0.736    0.659    0.732    0.677
+    ring  0.00  39.19  0.545    0.555    0.600    0.691
+    ring  0.05  28.88  0.582    0.564    0.609    0.714
+    ring  0.10  18.99  0.636    0.568    0.641    0.732
+    ring  0.20   7.93  0.768    0.591    0.723    0.732
+    ring  0.30   4.12  0.768    0.636    0.732    0.705
+    ring  0.45   2.32  0.745    0.682    0.714    0.718
+ all2all  0.00  37.58  0.536    0.486    0.577    0.695
+ all2all  0.05  28.51  0.545    0.495    0.573    0.705
+ all2all  0.10  20.38  0.582    0.523    0.595    0.727
+ all2all  0.20   9.86  0.682    0.536    0.650    0.705
+ all2all  0.30   5.27  0.718    0.568    0.695    0.700
+ all2all  0.45   2.79  0.709    0.618    0.714    0.664
+[SVM  ] Spearman_ent=-0.896  global R2_ent=0.921  collapse R2(all2all->other ent)=0.772  mean|res| ent=0.018 product=0.163
+[KRR a=0.01] Spearman_ent=-0.836  global R2_ent=0.795  collapse R2(all2all->other ent)=0.019  mean|res| ent=0.021 product=0.102
+[KRR a=0.1] Spearman_ent=-0.893  global R2_ent=0.905  collapse R2(all2all->other ent)=0.768  mean|res| ent=0.014 product=0.129
+[KRR a=1] Spearman_ent=-0.202  global R2_ent=0.368  collapse R2(all2all->other ent)=-0.580  mean|res| ent=0.013 product=0.139
+
+=== sign flip (KRR) ===
+  overfitting (expre p=0.00 d_eff=  66.91 KRR_acc=0.613
+  overfitting (expre p=0.05 d_eff=  53.65 KRR_acc=0.631
+  overfitting (expre p=0.10 d_eff=  34.96 KRR_acc=0.669
+  overfitting (expre p=0.20 d_eff=   9.89 KRR_acc=0.731
+  overfitting (expre p=0.30 d_eff=   3.69 KRR_acc=0.762
+  overfitting (expre p=0.45 d_eff=   1.87 KRR_acc=0.781
+  overfitting (expre p=0.60 d_eff=   1.41 KRR_acc=0.775
+  => overfitting (expressive, 25% noisy labels): Spearman(d_eff,test)=-0.96 best p=0.45 gain=+0.169
+  underfitting (3-qu p=0.00 d_eff=   4.10 KRR_acc=0.756
+  underfitting (3-qu p=0.05 d_eff=   3.78 KRR_acc=0.756
+  underfitting (3-qu p=0.10 d_eff=   3.48 KRR_acc=0.750
+  underfitting (3-qu p=0.20 d_eff=   2.94 KRR_acc=0.750
+  underfitting (3-qu p=0.30 d_eff=   2.49 KRR_acc=0.750
+  underfitting (3-qu p=0.45 d_eff=   1.96 KRR_acc=0.750
+  underfitting (3-qu p=0.60 d_eff=   1.57 KRR_acc=0.744
+  => underfitting (3-qubit product, clean): Spearman(d_eff,test)=+0.90 best p=0.00 gain=+0.000

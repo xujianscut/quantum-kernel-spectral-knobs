@@ -1,0 +1,29 @@
+ncore=150 nval(CLEAN)=50 ntest=250 NQ=6
+kernels...
+  p=0.00 d_eff=38.22
+  p=0.05 d_eff=30.16
+  p=0.10 d_eff=21.89
+  p=0.20 d_eff=10.37
+  p=0.30 d_eff=5.31
+  p=0.45 d_eff=2.72
+  p=0.60 d_eff=1.87
+  p=0.75 d_eff=1.47
+  p=0.90 d_eff=1.17
+
+=== co-design v2 (clean val) ===
+ lblN ||  0.00  0.05  0.10  0.20  0.30  0.45  0.60  0.75  0.90 || pred/true
+ 0.00 || 0.800 0.808 0.800 0.796 0.804 0.824 0.824 0.816 0.808 || pred 0.45/true 0.45 acc0.824 deff2.7
+ 0.10 || 0.696 0.712 0.724 0.756 0.772 0.772 0.772 0.764 0.752 || pred 0.20/true 0.30 acc0.772 deff5.3
+ 0.25 || 0.624 0.632 0.676 0.752 0.768 0.784 0.752 0.752 0.720 || pred 0.10/true 0.45 acc0.784 deff2.7
+ 0.40 || 0.404 0.440 0.500 0.592 0.672 0.704 0.700 0.676 0.644 || pred 0.75/true 0.45 acc0.704 deff2.7
+
+--- summary ---
+ lblnoise| p*true| p*pred| deff*|   gain
+     0.00|   0.45|   0.45|   2.7| +0.024
+     0.10|   0.30|   0.20|   5.3| +0.076
+     0.25|   0.45|   0.10|   2.7| +0.160
+     0.40|   0.45|   0.75|   2.7| +0.300
+
+p*_true monotone-nondecreasing in label noise: False
+clean-val prediction matches true optimum: 1/4
+clean-val within one grid step of true: 2/4

@@ -1,0 +1,21 @@
+
+--- noise=0.0 ---  epoch train test d_eff
+  e 0 train=0.200 test=0.173 d_eff=3.01 gap=0.027
+  e 7 train=0.440 test=0.440 d_eff=3.22 gap=0.000
+  e14 train=0.540 test=0.533 d_eff=3.37 gap=0.007
+  e21 train=0.550 test=0.587 d_eff=3.37 gap=-0.037
+  e28 train=0.610 test=0.640 d_eff=3.57 gap=-0.030
+  e34 train=0.590 test=0.680 d_eff=3.63 gap=-0.090
+
+--- noise=0.15 ---  epoch train test d_eff
+  e 0 train=0.140 test=0.120 d_eff=1.88 gap=0.020
+  e 7 train=0.440 test=0.420 d_eff=2.03 gap=0.020
+  e14 train=0.510 test=0.473 d_eff=2.12 gap=0.037
+  e21 train=0.580 test=0.560 d_eff=2.20 gap=0.020
+  e28 train=0.600 test=0.587 d_eff=2.24 gap=0.013
+  e34 train=0.640 test=0.607 d_eff=2.24 gap=0.033
+
+=== TRAINED ABLATION SUMMARY ===
+no-noise:       test=0.680 d_eff=3.63 train-test_gap=-0.090
+injected-noise: test=0.607 d_eff=2.24 train-test_gap=0.033
+=> noise lowers d_eff by 1.39, changes gap by +0.123, test by -0.073

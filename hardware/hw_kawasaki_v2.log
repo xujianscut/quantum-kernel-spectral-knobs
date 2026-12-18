@@ -1,0 +1,6 @@
+IDEAL (noiseless): d_eff=4.06 test_acc=0.863
+qiskit_runtime_service._discover_account:WARNING:2026-06-18 16:43:59,134: Loading account with the given token. A saved account will not be used.
+backend: ibm_kawasaki pending: 1
+JOB ID: d8pq3iegbcrc73f2djr0 status: QUEUED
+HARDWARE (real Heron): d_eff=3.38 test_acc=0.900
+=> Heron contracts d_eff 4.06->3.38, test 0.863->0.900 (delta +0.037)

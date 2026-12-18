@@ -1,0 +1,53 @@
+=== Part 0: depolarizing centered-d_eff invariance (synthetic K) ===
+  p=0.00  raw d_eff=  24.194  centered d_eff= 23.4761
+  p=0.10  raw d_eff=  24.194  centered d_eff= 23.4761
+  p=0.30  raw d_eff=  24.195  centered d_eff= 23.4761
+  p=0.50  raw d_eff=  24.198  centered d_eff= 23.4761
+  p=0.70  raw d_eff=  24.208  centered d_eff= 23.4761
+  p=0.90  raw d_eff=  24.258  centered d_eff= 23.4761
+  p=0.99  raw d_eff=   3.059  centered d_eff= 23.4761
+
+=== Part 1: amplitude-damping noise sweep, all-to-all ansatz ===
+  p=0.00  d_eff_raw=  36.72  d_eff_centered= 49.065  test_acc=0.536
+  p=0.03  d_eff_raw=  31.27  d_eff_centered= 45.586  test_acc=0.552
+  p=0.06  d_eff_raw=  25.99  d_eff_centered= 41.848  test_acc=0.560
+  p=0.10  d_eff_raw=  19.75  d_eff_centered= 36.745  test_acc=0.592
+  p=0.15  d_eff_raw=  13.72  d_eff_centered= 30.701  test_acc=0.604
+  p=0.20  d_eff_raw=   9.59  d_eff_centered= 25.499  test_acc=0.652
+  p=0.30  d_eff_raw=   5.16  d_eff_centered= 18.151  test_acc=0.692
+  p=0.45  d_eff_raw=   2.76  d_eff_centered= 12.804  test_acc=0.700
+  Spearman(raw d_eff, acc)      = -1.000
+  Spearman(centered d_eff, acc) = -1.000
+  Spearman(raw d_eff, centered d_eff) = +1.000
+
+=== Part 2: cross-ansatz collapse grid (4 ansatze x 6 noise rates) ===
+   product p=0.00  d_eff_raw=  45.91 d_eff_centered= 58.178 acc=0.412
+   product p=0.05  d_eff_raw=  37.08 d_eff_centered= 51.148 acc=0.440
+   product p=0.10  d_eff_raw=  29.15 d_eff_centered= 44.414 acc=0.460
+   product p=0.20  d_eff_raw=  17.18 d_eff_centered= 32.980 acc=0.472
+   product p=0.30  d_eff_raw=  10.03 d_eff_centered= 24.721 acc=0.508
+   product p=0.45  d_eff_raw=   4.81 d_eff_centered= 17.071 acc=0.564
+     chain p=0.00  d_eff_raw=  37.41 d_eff_centered= 48.340 acc=0.576
+     chain p=0.05  d_eff_raw=  28.93 d_eff_centered= 43.592 acc=0.572
+     chain p=0.10  d_eff_raw=  20.01 d_eff_centered= 36.254 acc=0.604
+     chain p=0.20  d_eff_raw=   9.19 d_eff_centered= 22.757 acc=0.660
+     chain p=0.30  d_eff_raw=   4.98 d_eff_centered= 15.414 acc=0.708
+     chain p=0.45  d_eff_raw=   2.73 d_eff_centered= 11.194 acc=0.728
+      ring p=0.00  d_eff_raw=  38.09 d_eff_centered= 48.422 acc=0.580
+      ring p=0.05  d_eff_raw=  27.83 d_eff_centered= 42.218 acc=0.600
+      ring p=0.10  d_eff_raw=  18.21 d_eff_centered= 33.967 acc=0.656
+      ring p=0.20  d_eff_raw=   7.66 d_eff_centered= 19.867 acc=0.716
+      ring p=0.30  d_eff_raw=   4.04 d_eff_centered= 12.884 acc=0.760
+      ring p=0.45  d_eff_raw=   2.30 d_eff_centered=  9.610 acc=0.776
+   all2all p=0.00  d_eff_raw=  36.72 d_eff_centered= 49.065 acc=0.536
+   all2all p=0.05  d_eff_raw=  27.71 d_eff_centered= 43.113 acc=0.560
+   all2all p=0.10  d_eff_raw=  19.75 d_eff_centered= 36.745 acc=0.592
+   all2all p=0.20  d_eff_raw=   9.59 d_eff_centered= 25.499 acc=0.652
+   all2all p=0.30  d_eff_raw=   5.16 d_eff_centered= 18.151 acc=0.692
+   all2all p=0.45  d_eff_raw=   2.76 d_eff_centered= 12.804 acc=0.700
+
+  Spearman(raw d_eff, acc), entangled      = -0.922
+  Spearman(centered d_eff, acc), entangled = -0.950
+  Global R2 (raw d_eff, quad fit), entangled      = 0.891
+  Global R2 (centered d_eff, quad fit), entangled = 0.923
+  product mean centered d_eff = 38.085  mean raw d_eff = 24.028

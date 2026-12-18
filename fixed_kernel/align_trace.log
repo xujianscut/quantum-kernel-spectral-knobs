@@ -1,0 +1,15 @@
+=== A(K) per ansatz (mean+-std, 5 seeds) ===
+  product  A(K)=0.275+-0.042
+  chain    A(K)=0.318+-0.040
+  ring     A(K)=0.350+-0.044
+  all2all  A(K)=0.331+-0.039
+
+=== alignment-axis trace (product->all2all interpolation, mean over seeds) ===
+    t   d_eff    A(K) resid_from_collapse
+ 0.00   54.22   0.275              -0.110
+ 0.25   55.13   0.303              -0.015
+ 0.50   53.57   0.322              +0.005
+ 0.75   49.93   0.331              +0.015
+ 1.00   44.99   0.331              +0.012
+
+Spearman(A(K), residual-from-collapse) across trace = +0.66+-0.27  (positive => alignment is a real axis)

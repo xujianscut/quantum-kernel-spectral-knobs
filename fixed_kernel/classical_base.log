@@ -1,0 +1,27 @@
+=== classical RBF-SVM: bandwidth (gamma) sweep ===
+   gamma   d_eff   test
+   0.003    1.07  0.662
+   0.010    1.26  0.738
+   0.030    1.93  0.750
+   0.100    5.97  0.762
+   0.300   25.77  0.713
+   1.000   82.48  0.656
+   3.000  134.75  0.444
+Spearman(d_eff, test) RBF-bandwidth = -0.500  best test=0.762
+
+=== Random Fourier Features: dimension sweep (controls effective dim) ===
+ n_rff   d_eff   test
+     4    2.46  0.469
+     8    4.56  0.550
+    16    4.38  0.688
+    32    5.52  0.731
+    64    5.73  0.781
+   128    5.33  0.794
+   256    5.43  0.800
+Spearman(d_eff, test) RFF-dim = +0.679  best test=0.800
+
+=== linear baselines on PCA features ===
+  logistic: test=0.700
+  ridge: test=0.675
+
+=> classical regularizers (RBF bandwidth, RFF dim) also move d_eff and d_eff tracks accuracy

@@ -1,0 +1,19 @@
+=== (A) NOISE INJECTION frontier (best over C) ===
+p=0.00 d_eff=36.72 best_test=0.725
+p=0.10 d_eff=21.36 best_test=0.731
+p=0.20 d_eff=10.38 best_test=0.719
+p=0.30 d_eff=5.19 best_test=0.713
+p=0.45 d_eff=2.44 best_test=0.744
+p=0.60 d_eff=1.58 best_test=0.731
+
+=== (B) ordinary tuning: NOISELESS kernel, sweep C only ===
+noiseless d_eff=36.72 best_test_over_C=0.725
+
+=== (C) explicit spectral shrinkage of noiseless kernel: K=U diag(λ^α)Uᵀ ===
+alpha=1.0 d_eff=36.72 best_test=0.725
+alpha=1.5 d_eff=11.16 best_test=0.713
+alpha=2.0 d_eff=4.53 best_test=0.731
+alpha=3.0 d_eff=1.75 best_test=0.731
+alpha=5.0 d_eff=1.08 best_test=0.625
+
+=> if (A) reaches accuracy that (B) cannot, and tracks (C)'s d_eff-accuracy frontier, noise injection is spectral regularization (not a weak C-knob).

@@ -1,0 +1,6 @@
+ideal: d_eff=6.87 acc=0.333  mean|feat|=0.125
+qiskit_runtime_service._discover_account:WARNING:2026-06-18 16:28:43,286: Loading account with the given token. A saved account will not be used.
+backend: ibm_kawasaki pending: 1
+JOB ID: d8ppsd6gbcrc73f2dbmg status: QUEUED
+hardware: d_eff=5.07 acc=0.200  mean|feat|=0.085
+=> Heron contracts d_eff 6.87->5.07 (0.74x), feat magnitude 0.68x, acc 0.333->0.200

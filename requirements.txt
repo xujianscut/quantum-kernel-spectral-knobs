@@ -1,0 +1,9 @@
+numpy
+scipy
+scikit-learn
+matplotlib
+pennylane>=0.36
+qiskit>=1.0
+qiskit-aer
+qiskit-ibm-runtime
+torchvision

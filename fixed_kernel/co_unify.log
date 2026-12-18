@@ -1,0 +1,30 @@
+  ansatz noise  d_eff   test
+ product  0.00  46.71  0.423
+ product  0.05  37.82  0.418
+ product  0.10  29.78  0.423
+ product  0.20  17.57  0.445
+ product  0.30  10.23  0.482
+ product  0.45   4.88  0.514
+   chain  0.00  38.55  0.555
+   chain  0.05  30.03  0.573
+   chain  0.10  20.87  0.632
+   chain  0.20   9.52  0.718
+   chain  0.30   5.10  0.723
+   chain  0.45   2.75  0.736
+    ring  0.00  39.19  0.545
+    ring  0.05  28.88  0.582
+    ring  0.10  18.99  0.636
+    ring  0.20   7.93  0.768
+    ring  0.30   4.12  0.768
+    ring  0.45   2.32  0.745
+ all2all  0.00  37.58  0.536
+ all2all  0.05  28.51  0.545
+ all2all  0.10  20.38  0.582
+ all2all  0.20   9.86  0.682
+ all2all  0.30   5.27  0.718
+ all2all  0.45   2.79  0.709
+
+N configs=24  Spearman(d_eff, acc) ALL = -0.718
+collapse R^2 (all2all-noise curve predicts OTHER ansatze from d_eff): 0.446
+global R^2 (acc ~ quad(log d_eff), all configs): 0.550
+mean |residual| of non-all2all configs from noise curve: 0.071

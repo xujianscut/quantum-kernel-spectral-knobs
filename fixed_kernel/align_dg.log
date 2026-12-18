@@ -1,0 +1,15 @@
+=== alignment A(K) and d_eff per ansatz (noiseless) ===
+  ansatz    A(K)   d_eff
+ product   0.279   45.91
+   chain   0.325   37.41
+    ring   0.350   38.09
+ all2all   0.344   36.72
+
+=== d_eff vs d_gamma bridge across all2all noise sweep ===
+p=0.00 d_eff=36.72 d_gamma(0.1)=112.57
+p=0.10 d_eff=19.75 d_gamma(0.1)=92.58
+p=0.20 d_eff=9.59 d_gamma(0.1)=72.57
+p=0.30 d_eff=5.16 d_gamma(0.1)=56.06
+p=0.45 d_eff=2.76 d_gamma(0.1)=39.38
+p=0.60 d_eff=1.91 d_gamma(0.1)=29.32
+corr(d_eff,d_gamma) over noise sweep = 0.942, Spearman=1.000

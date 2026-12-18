@@ -1,0 +1,23 @@
+8-qubit Digits, n=200
+ product p=0.00 d_eff=116.51 test=0.528
+ product p=0.10 d_eff=79.62 test=0.548
+ product p=0.20 d_eff=45.67 test=0.520
+ product p=0.30 d_eff=23.44 test=0.564
+ product p=0.45 d_eff=8.59 test=0.604
+   chain p=0.00 d_eff=95.91 test=0.576
+   chain p=0.10 d_eff=63.88 test=0.628
+   chain p=0.20 d_eff=25.79 test=0.716
+   chain p=0.30 d_eff=10.06 test=0.744
+   chain p=0.45 d_eff=3.85 test=0.768
+    ring p=0.00 d_eff=98.27 test=0.568
+    ring p=0.10 d_eff=65.64 test=0.656
+    ring p=0.20 d_eff=24.73 test=0.764
+    ring p=0.30 d_eff=8.90 test=0.728
+    ring p=0.45 d_eff=3.35 test=0.740
+ all2all p=0.00 d_eff=96.06 test=0.592
+ all2all p=0.10 d_eff=59.87 test=0.628
+ all2all p=0.20 d_eff=26.38 test=0.760
+ all2all p=0.30 d_eff=10.80 test=0.764
+ all2all p=0.45 d_eff=4.13 test=0.784
+
+8q-digits: Spearman_ent=-0.819 R2_ent=0.919 gain_a2a=+0.192

@@ -1,0 +1,4 @@
+[eq.4 check n_q=4,p=0.3] max|Kp_sim - analytic| = 7.77e-16
+[n_q=8] EXACT depol collapse: Spearman(d_eff,acc)=-0.185 R2=0.997 d_eff_strictly_decreasing=True gain=+0.070
+[n_q=10] EXACT depol collapse: Spearman(d_eff,acc)=-0.079 R2=1.000 d_eff_strictly_decreasing=True gain=+0.035
+[n_q=12] EXACT depol collapse: Spearman(d_eff,acc)=0.612 R2=1.000 d_eff_strictly_decreasing=True gain=+0.000
