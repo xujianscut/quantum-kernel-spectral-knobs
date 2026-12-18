@@ -34,6 +34,7 @@ eigenvalues, so the main tables can be recomputed without simulation:
 cd extended_grid
 python analyze_tuned.py grid_main.pkl            # Table X, median optimal C per gamma
 python analyze_ent.py grid_main.pkl grid_ent.pkl # entangled vs product, Table IV, monotonicity counts
+python analyze_aniso.py grid_main.pkl aniso_main.csv aniso_rot_main.csv  # isotropic scale c, anisotropy (Prop. 3, Sec. V E)
 ```
 
 To regenerate the grids from scratch:
@@ -41,6 +42,7 @@ To regenerate the grids from scratch:
 ```bash
 python gen.py main 0 1 && python gen.py ent 0 1   # kernel cache (about 2 GB)
 python feat2.py main 32 && python feat2.py ent 32
+python aniso.py && python aniso_rot.py           # anisotropy tables from the kernel cache
 ```
 
 `gen.py` expects Fashion-MNIST (raw IDX files) under `extended_grid/data/FashionMNIST/raw/`
