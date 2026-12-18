@@ -1,7 +1,7 @@
-# Entanglement and Noise as Spectral Knobs in Quantum Kernel Vision Models
+# Entanglement and noise as spectral knobs of quantum kernel classifiers
 
 Code, raw result grids and IBM hardware records for the paper
-*Entanglement and Noise as Spectral Knobs in Quantum Kernel Vision Models*
+*Entanglement and noise as spectral knobs of quantum kernel classifiers*
 (J. Xu, D. Zeng, J. Paisley, Q. Zhao).
 
 Quantum feature maps `x -> rho(x)` are read out by a kernel classifier on the
