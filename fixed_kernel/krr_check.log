@@ -29,19 +29,19 @@
 [KRR a=1] Spearman_ent=-0.202  global R2_ent=0.368  collapse R2(all2all->other ent)=-0.580  mean|res| ent=0.013 product=0.139
 
 === sign flip (KRR) ===
-  overfitting (expre p=0.00 d_eff=  66.91 KRR_acc=0.613
-  overfitting (expre p=0.05 d_eff=  53.65 KRR_acc=0.631
-  overfitting (expre p=0.10 d_eff=  34.96 KRR_acc=0.669
-  overfitting (expre p=0.20 d_eff=   9.89 KRR_acc=0.731
-  overfitting (expre p=0.30 d_eff=   3.69 KRR_acc=0.762
-  overfitting (expre p=0.45 d_eff=   1.87 KRR_acc=0.781
-  overfitting (expre p=0.60 d_eff=   1.41 KRR_acc=0.775
-  => overfitting (expressive, 25% noisy labels): Spearman(d_eff,test)=-0.96 best p=0.45 gain=+0.169
-  underfitting (3-qu p=0.00 d_eff=   4.10 KRR_acc=0.756
-  underfitting (3-qu p=0.05 d_eff=   3.78 KRR_acc=0.756
-  underfitting (3-qu p=0.10 d_eff=   3.48 KRR_acc=0.750
-  underfitting (3-qu p=0.20 d_eff=   2.94 KRR_acc=0.750
-  underfitting (3-qu p=0.30 d_eff=   2.49 KRR_acc=0.750
-  underfitting (3-qu p=0.45 d_eff=   1.96 KRR_acc=0.750
-  underfitting (3-qu p=0.60 d_eff=   1.57 KRR_acc=0.744
-  => underfitting (3-qubit product, clean): Spearman(d_eff,test)=+0.90 best p=0.00 gain=+0.000
+  overfitting  gamma=0.00 d_eff=  38.22 KRR_acc=0.662
+  overfitting  gamma=0.05 d_eff=  30.16 KRR_acc=0.688
+  overfitting  gamma=0.10 d_eff=  21.89 KRR_acc=0.694
+  overfitting  gamma=0.20 d_eff=  10.37 KRR_acc=0.750
+  overfitting  gamma=0.30 d_eff=   5.31 KRR_acc=0.775
+  overfitting  gamma=0.45 d_eff=   2.72 KRR_acc=0.781
+  overfitting  gamma=0.60 d_eff=   1.87 KRR_acc=0.794
+  => overfitting (6-qubit all-to-all, 25% noisy labels): Spearman(d_eff,test)=-1.00 best gamma=0.60 gain=+0.131
+  underfitting gamma=0.00 d_eff=   3.73 KRR_acc=0.755
+  underfitting gamma=0.05 d_eff=   3.46 KRR_acc=0.755
+  underfitting gamma=0.10 d_eff=   3.21 KRR_acc=0.755
+  underfitting gamma=0.20 d_eff=   2.76 KRR_acc=0.740
+  underfitting gamma=0.30 d_eff=   2.37 KRR_acc=0.730
+  underfitting gamma=0.45 d_eff=   1.91 KRR_acc=0.730
+  underfitting gamma=0.60 d_eff=   1.56 KRR_acc=0.725
+  => underfitting (3-qubit product, clean): Spearman(d_eff,test)=+0.95 best gamma=0.00 gain=+0.000

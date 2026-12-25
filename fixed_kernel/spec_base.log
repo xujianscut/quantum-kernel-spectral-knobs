@@ -1,10 +1,10 @@
 === (A) NOISE INJECTION frontier (best over C) ===
 p=0.00 d_eff=36.72 best_test=0.725
-p=0.10 d_eff=21.36 best_test=0.731
-p=0.20 d_eff=10.38 best_test=0.719
-p=0.30 d_eff=5.19 best_test=0.713
-p=0.45 d_eff=2.44 best_test=0.744
-p=0.60 d_eff=1.58 best_test=0.731
+p=0.10 d_eff=19.75 best_test=0.725
+p=0.20 d_eff=9.59 best_test=0.731
+p=0.30 d_eff=5.16 best_test=0.744
+p=0.45 d_eff=2.76 best_test=0.750
+p=0.60 d_eff=1.91 best_test=0.750
 
 === (B) ordinary tuning: NOISELESS kernel, sweep C only ===
 noiseless d_eff=36.72 best_test_over_C=0.725

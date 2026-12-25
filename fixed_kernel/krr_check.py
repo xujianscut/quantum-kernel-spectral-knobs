@@ -72,32 +72,26 @@ def report(acc,tag):
 report(np.array([r[3] for r in rows]),"SVM  ")
 for i,a in enumerate(ALPHAS): report(np.array([r[4+i] for r in rows]),f"KRR a={a:g}")
 
-# ---------------- (ii) sign flip with KRR, protocol of underfit.py ----------------
+# ---------------- (ii) sign flip with KRR on the kernels of Table VII (underfit.py, underfit2.py) ----------------
 print("\n=== sign flip (KRR) ===",flush=True)
-rng2=np.random.default_rng(0)
 X2,y2=load_digits(return_X_y=True)
 Xtr2,Xte2,ytr2,yte2=train_test_split(X2,y2,test_size=0.5,random_state=0,stratify=y2)
-for tag,NQ2,NL2,corrupt,nqubits in [("overfitting (expressive, 25% noisy labels)",6,3,0.25,6),
-                                    ("underfitting (3-qubit product, clean)",3,1,0.0,3)]:
-    NQ=nqubits
+for tag,NQ,NL2,ntr,nte,corrupt in [("overfitting (6-qubit all-to-all, 25% noisy labels)",6,2,150,160,0.25),
+                                   ("underfitting (3-qubit product, clean)",3,1,300,200,0.0)]:
     pca2=PCA(NQ,random_state=0).fit(Xtr2); sc2=StandardScaler().fit(pca2.transform(Xtr2))
     e2=lambda A:np.clip(sc2.transform(pca2.transform(A)),-3,3)*0.9
-    Zt,Zs=e2(Xtr2),e2(Xte2)
     r=np.random.default_rng(0)
-    it=r.permutation(len(Zt))[:150]; Zt,yt=Zt[it],ytr2[it]
-    ie=r.permutation(len(Zs))[:160]; Zs,ys=Zs[ie],yte2[ie]
-    ncc=len(Zt); Za=np.vstack([Zt,Zs]); yc=yt.copy()
+    if corrupt==0: th=0.5*r.standard_normal((NL2,NQ))      # same draw order as underfit2.py
+    it=r.permutation(len(Xtr2))[:ntr]; ie=r.permutation(len(Xte2))[:nte]
+    if corrupt>0: th=0.5*r.standard_normal((NL2,NQ))       # same draw order as underfit.py
+    Za=np.vstack([e2(Xtr2[it]),e2(Xte2[ie])]); yc=ytr2[it].copy(); ys=yte2[ie]
     if corrupt>0:
-        fl=r.random(ncc)<corrupt; yc[fl]=r.integers(0,10,fl.sum())
-    th=0.5*r.standard_normal((NL2,NQ))
-    ed=[[(i,j) for i in range(NQ) for j in range(i+1,NQ)]]*NL2 if nqubits==6 else []
-    des=[];accs=[]
-    for p in [0.0,0.05,0.1,0.2,0.3,0.45,0.6]:
+        fl=r.random(ntr)<corrupt; yc[fl]=r.integers(0,10,fl.sum())
+    ed=[[(i,j) for i in range(NQ) for j in range(i+1,NQ)]] if corrupt>0 else []
+    PS=[0.0,0.05,0.1,0.2,0.3,0.45,0.6]; des=[]; accs=[]
+    for p in PS:
         K=kmat(ed,p,Za,nl=NL2,th=th)
-        w=np.clip(np.linalg.eigvalsh(K[:ncc,:ncc]),1e-12,None); de=(w.sum()**2)/(w**2).sum()
-        a=krr_acc(K,yc,ys,ncc,0.1)
-        des.append(de); accs.append(a)
-        print(f"  {tag[:18]:>18} p={p:.2f} d_eff={de:7.2f} KRR_acc={a:.3f}",flush=True)
-    des=np.array(des);accs=np.array(accs)
-    print(f"  => {tag}: Spearman(d_eff,test)={spearmanr(des,accs).correlation:+.2f} "
-          f"best p={[0.0,0.05,0.1,0.2,0.3,0.45,0.6][int(np.argmax(accs))]:.2f} gain={accs.max()-accs[0]:+.3f}",flush=True)
+        w=np.clip(np.linalg.eigvalsh(K[:ntr,:ntr]),1e-12,None); des.append((w.sum()**2)/(w**2).sum())
+        accs.append(krr_acc(K,yc,ys,ntr,0.1))
+        print(f"  {tag[:12]:>12} gamma={p:.2f} d_eff={des[-1]:7.2f} KRR_acc={accs[-1]:.3f}",flush=True)
+    print(f"  => {tag}: Spearman(d_eff,test)={spearmanr(des,accs).correlation:+.2f} best gamma={PS[int(np.argmax(accs))]:.2f} gain={max(accs)-accs[0]:+.3f}",flush=True)

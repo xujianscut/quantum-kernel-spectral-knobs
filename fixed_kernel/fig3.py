@@ -1,20 +1,21 @@
-"""Plot of the sign flip (Fig. 5)."""
-import matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt; import numpy as np
-# overfit (expressive, 25% noisy labels): d_eff, test
-ov_d=[38.22,30.92,23.12,11.17,5.43,2.46,1.56]; ov_t=[0.637,0.662,0.688,0.775,0.781,0.794,0.744]
-# underfit (3-qubit product, clean): d_eff, test
-un_d=[3.73,3.46,3.21,2.76,2.37,1.91,1.56]; un_t=[0.775,0.775,0.775,0.775,0.765,0.755,0.730]
-fig,ax=plt.subplots(1,2,figsize=(7.4,3.1))
-ax[0].plot(ov_d,ov_t,'o-',c='C3',lw=1.6); ax[0].set_xscale('log')
-ax[0].set_title(r'Overfitting: lower $d_\mathrm{eff}$ helps',fontsize=10)
-ax[0].set_xlabel(r'$d_\mathrm{eff}$ (log)'); ax[0].set_ylabel('test accuracy')
-ax[0].annotate('noise $\\uparrow$',xy=(3,0.79),xytext=(12,0.66),arrowprops=dict(arrowstyle='->',color='gray'),fontsize=8,color='gray')
-ax[0].text(0.05,0.92,r'$\rho=-0.79$',transform=ax[0].transAxes,fontsize=9)
-ax[0].grid(alpha=.25)
-ax[1].plot(un_d,un_t,'s-',c='C0',lw=1.6); ax[1].set_xscale('log')
-ax[1].set_title(r'Underfitting: lower $d_\mathrm{eff}$ hurts',fontsize=10)
-ax[1].set_xlabel(r'$d_\mathrm{eff}$ (log)')
-ax[1].annotate('noise $\\uparrow$',xy=(1.7,0.73),xytext=(3.2,0.745),arrowprops=dict(arrowstyle='->',color='gray'),fontsize=8,color='gray')
-ax[1].text(0.05,0.92,r'$\rho=+0.91$',transform=ax[1].transAxes,fontsize=9)
-ax[1].grid(alpha=.25)
-plt.tight_layout(); plt.savefig('sign_flip.pdf'); print('saved sign_flip.pdf')
+"""Plot of the sign flip (Fig. 5), values from underfit.log and underfit2.log. usage: python fig3.py [out.pdf]"""
+import sys
+import matplotlib
+matplotlib.use('Agg')
+import matplotlib.pyplot as plt
+from scipy.stats import spearmanr
+# damping rates 0, .05, .1, .2, .3, .45, .6
+over = ([38.22,30.16,21.89,10.37,5.31,2.72,1.87], [0.637,0.656,0.688,0.787,0.800,0.781,0.781])
+under = ([3.73,3.46,3.21,2.76,2.37,1.91,1.56], [0.775,0.775,0.775,0.775,0.765,0.755,0.730])
+plt.rcParams.update({'font.size': 8, 'axes.titlesize': 8.5, 'axes.labelsize': 8.5, 'xtick.labelsize': 7.5,
+                     'ytick.labelsize': 7.5, 'pdf.fonttype': 42})
+fig, ax = plt.subplots(1, 2, figsize=(5.0, 2.1), constrained_layout=True)
+for a, (d, t), c, ti, xt, ar in ((ax[0], over, '#d6402b', '(a) overfitting', [2, 5, 10, 20, 40], (0.05, 0.08, 0.06, 0.40)),
+                                 (ax[1], under, '#2a6fdb', '(b) underfitting', [1.5, 2, 3, 4], (0.62, 0.08, 0.55, 0.90))):
+    a.plot(d, t, 'o-', color=c, lw=1.4, ms=4); a.set_xscale('log'); a.minorticks_off()
+    a.set_xticks(xt); a.set_xticklabels([f'{x:g}' for x in xt]); a.set_title(ti); a.set_xlabel(r'$d_\mathrm{eff}$'); a.grid(alpha=.25)
+    a.text(ar[0], ar[1], rf'$\rho={spearmanr(d, t)[0]:+.2f}$', transform=a.transAxes)
+    a.annotate('', xy=(ar[2], 0.30), xytext=(ar[3], 0.30), xycoords='axes fraction', arrowprops=dict(arrowstyle='->', color='0.4'))
+    a.text((ar[2] + ar[3]) / 2, 0.33, r'increasing $\gamma$', transform=a.transAxes, ha='center', color='0.4', fontsize=7.5)
+ax[0].set_ylabel('test accuracy')
+fig.savefig(sys.argv[1] if len(sys.argv) > 1 else 'sign_flip.pdf')

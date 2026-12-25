@@ -21,7 +21,8 @@ def Kfull(nz):
     def c(x):
         for l in range(NL):
             for i in range(NQ): qml.RY(x[i]+theta[l,i],wires=i); qml.RZ(x[i]*0.7,wires=i)
-            for (a,b) in edges[0]: qml.CNOT(wires=[a,b])
+            if l==0:
+                for (a,b) in edges[0]: qml.CNOT(wires=[a,b])
             if nz>0:
                 for i in range(NQ): qml.AmplitudeDamping(nz,wires=i)
         return qml.density_matrix(wires=range(NQ))
